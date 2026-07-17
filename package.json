@@ -1,16 +1,16 @@
 {
-  "name": "primeicons",
-  "version": "7.0.1-SNAPSHOT",
-  "description": "Icon Library for Prime UI Libraries",
+  "name": "@openng/icons",
+  "version": "1.0.0",
+  "description": "Icon Library for OpenNG UI Libraries",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/primefaces/primeicons.git"
+    "url": "git+https://github.com/openng-org/icons.git"
   },
   "keywords": ["Icon"],
-  "author": "PrimeTek",
+  "author": "OpenNG",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/primefaces/primeicons/issues"
+    "url": "https://github.com/openng-org/icons/issues"
   },
-  "homepage": "https://github.com/primefaces/primeicons#readme"
+  "homepage": "https://www.openng.org/"
 }
