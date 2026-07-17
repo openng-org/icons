@@ -1,27 +1,52 @@
-# PrimeIcons
+# OpenNG Icons
 
-### The next chapter has begun.
+[PrimeNG is no longer open source](https://www.openng.org/blog/primeng-is-no-longer-open-source). As of June 2026, PrimeTek archived the official PrimeNG GitHub repository — along with PrimeIcons — and moved future major versions (starting with v22) to a commercial licensing model.
 
-After years as an open source library, PrimeIcons enters its next chapter as part of **PrimeUI**,  a sustainable foundation for the libraries you rely on.
+To ensure continued open-source support for those who rely on it, OpenNG has created `@openng/icons`, a community fork based on the final MIT-licensed version of PrimeIcons. It is the icon library for [Optimus UI](https://github.com/openng-org/optimus-ui), our community fork of PrimeNG.
 
-This repository is now **archived**. It remains available, as a record of everything built here together.
+We are currently working on the first release! You can follow our progress and join the discussion on our [roadmap](https://github.com/openng-org/optimus-ui/discussions/1289).
 
-## What this means
+## Drop-in compatible
 
-**Existing MIT versions remain MIT, forever.**
-Every release published under the MIT license stays exactly as it is. Your existing projects are unaffected. Nothing is taken away.
+All icons keep their existing `pi pi-*` class names, so switching from PrimeIcons requires no changes to your templates or styles — only the package name and the stylesheet import change.
 
-**Development continues at a new home.**
-Active development, new releases, and everything ahead now live under PrimeUI.
+```html
+<i class="pi pi-check"></i>
+<i class="pi pi-times"></i>
+```
 
-➡️ **Read the announcement:** [primeui.dev/nextchapter](https://primeui.dev/nextchapter)
+Update your stylesheet import to the new package:
 
-➡️ **The journey continues at:** [primeicons.dev](https://primeicons.dev)
+```css
+@import "@openng/icons/openng-icons.css";
+```
 
-## Thank you
+## Migrating from PrimeIcons
 
-To everyone who used PrimeIcons, filed an issue, opened a pull request, answered a question, or simply built something with it,  thank you. This library reached hundreds of millions of downloads because of you.
+If you are migrating a PrimeNG project to [Optimus UI](https://github.com/openng-org/optimus-ui), its migration schematic takes care of the icons too — it swaps the `primeicons` dependency for `@openng/icons` and rewrites the stylesheet references in `angular.json`, your global stylesheets, and TypeScript imports:
 
-This archive stays here as a thank you and a milestone. The next chapter is just beginning, and we hope you'll be part of it.
+```bash
+ng generate @openng/optimus-ui:migrate-from-primeng
+```
 
-— The PrimeTek Team
+To migrate by hand instead:
+
+1. Replace the dependency:
+
+   ```bash
+   npm uninstall primeicons
+   npm install @openng/icons
+   ```
+
+2. Update the stylesheet path wherever you reference it — in the `styles` array of `angular.json`, a global stylesheet, or a TypeScript import:
+
+   ```diff
+   - primeicons/primeicons.css
+   + @openng/icons/openng-icons.css
+   ```
+
+That's it — all `pi pi-*` class names are unchanged, so no template or style changes are needed.
+
+## License
+
+Licensed under the MIT License — see [LICENSE](./LICENSE). Based on the final MIT-licensed release of PrimeIcons by PrimeTek.
