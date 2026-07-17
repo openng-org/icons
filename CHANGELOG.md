@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+Initial release of `@openng/icons`.
+
+This package is a rebrand of [PrimeIcons](https://github.com/primefaces/primeicons). Versioning starts fresh at `1.0.0` for `@openng/icons` rather than continuing PrimeIcons' version numbers. The entries below document the history of the upstream PrimeIcons project that this release is based on.
+
 ## [7.0.0](https://github.com/primefaces/primeicons/tree/7.0.0) (2024-03-29)
 
 [Full Changelog](https://github.com/primefaces/primeicons/compare/6.0.1...7.0.0)
