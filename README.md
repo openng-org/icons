@@ -21,6 +21,32 @@ Update your stylesheet import to the new package:
 @import "@openng/icons/openng-icons.css";
 ```
 
+## Migrating from PrimeIcons
+
+If you are migrating a PrimeNG project to [Optimus UI](https://github.com/openng-org/optimus-ui), its migration schematic takes care of the icons too — it swaps the `primeicons` dependency for `@openng/icons` and rewrites the stylesheet references in `angular.json`, your global stylesheets, and TypeScript imports:
+
+```bash
+ng generate @openng/optimus-ui:migrate-from-primeng
+```
+
+To migrate by hand instead:
+
+1. Replace the dependency:
+
+   ```bash
+   npm uninstall primeicons
+   npm install @openng/icons
+   ```
+
+2. Update the stylesheet path wherever you reference it — in the `styles` array of `angular.json`, a global stylesheet, or a TypeScript import:
+
+   ```diff
+   - primeicons/primeicons.css
+   + @openng/icons/openng-icons.css
+   ```
+
+That's it — all `pi pi-*` class names are unchanged, so no template or style changes are needed.
+
 ## License
 
 Licensed under the MIT License — see [LICENSE](./LICENSE). Based on the final MIT-licensed release of PrimeIcons by PrimeTek.
